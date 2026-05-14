@@ -1,0 +1,74 @@
+{
+  "scenario": {
+    "id": "376ad526-529d-4026-81d7-ecc60e8c89a1-first-step",
+    "name": "ng_console_cluster_dm_first",
+    "description": "First local smoke step for next gen console DM operation",
+    "context": {
+      "auth": {
+        "type": "bearer"
+      },
+      "base_path": null,
+      "host": "us-west-2.env.shared.aws.tidbcloud.com"
+    },
+    "references": {
+      "apitestgen_scenario": "/DATA/disk1/gmhdbjd/code/APITestGen/scenario_testcases/ng_console_cluster_dm.yaml",
+      "tiflow_dm_root": "~/code/tiflow/dm"
+    }
+  },
+  "fixtures": {
+    "org_id": "mock-org-0001",
+    "region_id": "aws-us-west-2",
+    "cloud_provider": "AWS"
+  },
+  "steps": [
+    {
+      "operation_id": "TidbService_CreateTidb",
+      "request_type": "http",
+      "request": {
+        "method": "POST",
+        "path": "/api/v2025/cloud/v1beta2/tidbs?orgId={orgId}",
+        "headers": {},
+        "query_params": {},
+        "body": {
+          "displayName": "ng-console-cluster-dm",
+          "regionId": "{regionId}",
+          "maxRcu": "6000",
+          "servicePlan": "Premium",
+          "cloudProvider": "{cloud_provider}",
+          "highAvailabilityType": "REGIONAL"
+        },
+        "body_params": {
+          "regionId": "region_id",
+          "cloud_provider": "cloud_provider"
+        },
+        "path_params": {
+          "orgId": "org_id"
+        },
+        "auth": {
+          "auth_type": "bearer_token"
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "cel": ""
+      },
+      "save": {
+        "placeholder": [
+          {
+            "key": "cluster_1",
+            "eval": "body.tidbId"
+          }
+        ]
+      },
+      "description": "Create TiDB cluster for DM scenario smoke test",
+      "max_retries": 0,
+      "delay_after": 0,
+      "name": "create_tidb",
+      "continue_on_unexpected": false,
+      "stage": "setup",
+      "meta": "{}",
+      "generation_id": "",
+      "order": 0
+    }
+  ]
+}

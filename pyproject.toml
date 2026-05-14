@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiflow-dm-case-runner"
+version = "0.1.0"
+description = "Local smoke runner for TiFlow DM scenario cases"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+tiflow-dm-case-runner = "tiflow_dm_case_runner.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
